@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <h1>User Details</h1>
+        <input type="text" id="name" placeholder="Enter Name"><br><br>
+        <input type="text" id="age" placeholder="Enter Age"><br><br>
+        <input type="number" id="phone" placeholder="Phone Number"><br><br>
+        <input type="email" id="email" placeholder="Email"><br><br>
+
+        <button onclick="addUser()">Submit</button>
+        <p id="msg" style="color:green"></p>
+    </div>
+    <script>
+        async function addUser(){
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+            const phone = document.getElementById("phone").value;
+            const email = document.getElementById("email").value;
+
+            await fetch("http://localhost:3090/users", {
+                method : "POST",
+                headers : {
+                    "Content-Type" : "application/json"
+                },
+                body : JSON.stringify({
+                    name, age, phone, email
+                })
+            });
+            document.getElementById("msg").innerText = "Added Successfully";
+            document.getElementById("name").value = "";
+            document.getElementById("age").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("email").value = "";
+        }
+    </script>
+</body>
+</html>

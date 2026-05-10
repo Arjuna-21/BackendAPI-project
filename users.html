@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Users Data</h1>
+        <div id="users"></div>
+    </div>
+    <script>
+        async function loadUsers() {
+            const response = await fetch("http://localhost:3090/users");
+            const data = await response.json();
+            let output = `<table border='1' cellpadding='10' class="user-table"> ;
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                            
+                        <tr>`
+            data.forEach((user, index) => {
+                output += `<tr>
+                                    <td>${user.id}</td>
+                                    <td>${user.name}</td>
+                                    <td>${user.age}</td>
+                                    <td>${user.phone}</td>
+                                    <td>${user.email}</td>
+                                    <td> <button class="edit" onClick='editUser(${user.id}, "${user.name}", ${user.age}, ${user.phone}, ${user.email})'>Edit</button></td>
+                                    <td> <button class="delete" onClick="deleteUser(${user.id})">Delete</button></td>
+                                </tr>`;
+                console.log(index + 1);
+            });
+            output += "</table>";
+            document.getElementById("users").innerHTML = output;
+        }
+        async function deleteUser(id) {
+            await fetch(`http://localhost:3090/users/${id}`, {
+                method: "DELETE"
+            });
+            loadUsers();
+        }
+
+        async function editUser(id, oldName, oldAge, oldNumber, oldEmail) {
+            const name = prompt("Enter new Name", oldName);
+            const age = prompt("Enter new Age", oldAge);
+            const phone = prompt("Enter new Phone Number", oldNumber);
+            const email =prompt("Enter new Email", oldEmail);
+
+            await fetch(`http://localhost:3090/users/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-type": "application/json"
+                },
+                body: JSON.stringify({ name, age, phone, email })
+            });
+            loadUsers();
+            console.log(data);
+        }
+        loadUsers();
+    </script>
+</body>
+
+</html>
